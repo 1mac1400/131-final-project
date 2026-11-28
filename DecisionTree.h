@@ -76,6 +76,7 @@ private:
     int countLeavesHelper(const Node* node) const;
     Node* copyHelper (const Node* otherRoot); //copy constructor and overloaded assignment operator helper
     void destroy(Node*& root); //helper for destructor, uses postorder
+    bool removeLeafHelper(Node*& current, const std::string& leafText); //Finds and delete leaf
 };
 
 #endif
