@@ -8,6 +8,7 @@
 
 #include "DecisionTree.h"
 #include <algorithm> // Used for std::max in the heightHelper function
+#include <iostream>
 
 // ===================== Big Five =====================
 
@@ -90,7 +91,7 @@ Node* DecisionTree::find(Node* current, const std::string& text) {
 // DONE: clear the old tree, then make a new root node with this text.
 void DecisionTree::setRoot(const std::string& text) {
 
-    clear(root);
+    destroy(root);
     root = new Node(text);
 
 }
@@ -280,7 +281,7 @@ bool DecisionTree::setAttribute(const std::string& nodeText,
     // Check if it exists
     if (target == nullptr) {
 
-        std::count << "There is no node here.";
+        std::cout << "There is no node here.";
         return false;
 
     }
