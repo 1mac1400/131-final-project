@@ -1,10 +1,20 @@
-
-// DecisionTree.cpp
-// CMPR131 Group Project #2 - Decision Tree Manager
-// Class design plan, function headers, & Big Five by Ivan Segoviano
-// Function logic by Kevin Ionescu
-// Big Five, destroy, and copyHelper by Muhammad Jafri
-// Used Gemini for help with the session/navigation loop and menus
+/*
+ Kevin Ionescu
+ Ivan Segoviano
+ Shahsar Shamim
+ Muhammad Jafri
+ CMPR 131 - FALL 2026
+ November 29 2026
+ 
+ Group Project #2 - Decision Tree Manager
+ 
+ Resources/AI Tools used: Gemini for help with the session/navigation loop and menus, claude help with bug fixes in copyHelper, claude help with making some of the comments more clear and readable,
+ 
+ Class design plan, function headers by Ivan Segoviano
+ Function logic by Kevin Ionescu
+ Big Five, destroy, and copyHelper by Muhammad Jafri
+ Testing driver - Shahsar Shamim
+*/
 
 #include "DecisionTree.h"
 #include <algorithm> // Used for std::max in the heightHelper function
@@ -26,40 +36,40 @@ DecisionTree::DecisionTree(const DecisionTree& other)
 
 DecisionTree& DecisionTree::operator=(const DecisionTree& other)
 {
-    if (this == &other)
+    if (this == &other) //self assignment check
     {
         return *this;
     }
     
-    Node* newRoot = copyHelper(other.root);
-    destroy(root);
-    root = newRoot;
+    Node* newRoot = copyHelper(other.root); //copy to newRoot
+    destroy(root); //delete old tree
+    root = newRoot; //give address to root
     return *this;
 }
 
 DecisionTree::DecisionTree(DecisionTree&& other)
 {
-    root = other.root;
-    other.root = nullptr;
+    root = other.root; //takes ownership from other
+    other.root = nullptr; //so other cant modify or delete again
 }
 
 DecisionTree& DecisionTree::operator=(DecisionTree&& other)
 {
-    if (this == &other)
+    if (this == &other) //self assignemnt check
     {
         return *this;
     }
     
-    destroy(root);
-    root = other.root;
-    other.root = nullptr;
+    destroy(root); //destroy whats originally in where we want to copy
+    root = other.root; //takes ownership from other
+    other.root = nullptr; //so other cant modify or delete again
     
     return *this;
 }
 
 // ===================== Building and editing =====================
 
-// DONE: Find function
+//Find function
 Node* DecisionTree::find(Node* current, const std::string& text) {
     
     if (current == nullptr) {
@@ -88,7 +98,7 @@ Node* DecisionTree::find(Node* current, const std::string& text) {
 
 }
 
-// DONE: clear the old tree, then make a new root node with this text.
+//clear the old tree, then make a new root node with this text.
 void DecisionTree::setRoot(const std::string& text) {
 
     destroy(root);
@@ -96,7 +106,7 @@ void DecisionTree::setRoot(const std::string& text) {
 
 }
 
-// DONE: find the parent (find()), check that branch is empty, add a new node.
+//find the parent (find()), check that branch is empty, add a new node.
 bool DecisionTree::addQuestion(const std::string& parentText, bool isYesBranch,
                                const std::string& question)
 {
@@ -149,7 +159,7 @@ bool DecisionTree::addQuestion(const std::string& parentText, bool isYesBranch,
 
 }
 
-// DONE: same steps as addQuestion.
+//same steps as addQuestion.
 bool DecisionTree::addLeaf(const std::string& parentText, bool isYesBranch,
                            const std::string& outcome)
 {
@@ -202,8 +212,7 @@ bool DecisionTree::addLeaf(const std::string& parentText, bool isYesBranch,
 
 }
 
-// DONE: Find a leaf with this text, delete it, set its parent's pointer to nullptr.
-//       If the leaf is the root, delete it and set root to nullptr (empty tree).
+//Find a leaf with this text, delete it, set its parent's pointer to nullptr. If the leaf is the root, delete it and set root to nullptr (empty tree).
 bool DecisionTree::removeLeaf(const std::string& leafText)
 {
     
@@ -211,7 +220,7 @@ bool DecisionTree::removeLeaf(const std::string& leafText)
 
 }
 
-// DONE: Uses a helper to pass current by reference
+//Uses a helper to pass current by reference
 bool DecisionTree::removeLeafHelper(Node*& current, const std::string& leafText) {
 
     // Check if the parent node exists
@@ -247,7 +256,7 @@ bool DecisionTree::removeLeafHelper(Node*& current, const std::string& leafText)
 
 }
 
-// DONE: Find the node with oldText and change its text.
+//Find the node with oldText and change its text.
 bool DecisionTree::rename(const std::string& oldText, const std::string& newText)
 {
     // Set a target
@@ -256,12 +265,12 @@ bool DecisionTree::rename(const std::string& oldText, const std::string& newText
     // Check if it exists
     if (target == nullptr) {
 
-        std::cout << "There is no node here.";
+        std::cout << "There is no node here.\n";
         return false;
 
     }
 
-    // Set the old text to the new desired text 
+    // Set the old text to the new desired text
     else {
 
         target->text = newText;
@@ -271,7 +280,7 @@ bool DecisionTree::rename(const std::string& oldText, const std::string& newText
 
 }
 
-// DONE: find the node and set its attribute.
+//finds the node and set its attribute.
 bool DecisionTree::setAttribute(const std::string& nodeText,
                                 const std::string& attribute)
 {
@@ -281,7 +290,7 @@ bool DecisionTree::setAttribute(const std::string& nodeText,
     // Check if it exists
     if (target == nullptr) {
 
-        std::cout << "There is no node here.";
+        std::cout << "There is no node here.\n";
         return false;
 
     }
@@ -298,7 +307,7 @@ bool DecisionTree::setAttribute(const std::string& nodeText,
 
 // ===================== Viewing and running =====================
 
-// DONE: preorder print, indented by depth (use displayHelper()).
+//preorder, indented by depth (use displayHelper()).
 void DecisionTree::display() const {
 
     if (root == nullptr) {
@@ -335,9 +344,7 @@ void DecisionTree::displayHelper(const Node* node, int depth, const std::string&
 
 }
 
-// DONE: start at root, ask y/n (validate input), follow yes/no until a leaf.
-//       If a question is missing its yes or no branch, print a message
-//       and ask again instead of crashing.
+//tart at root, ask y/n (validate input), follow yes/no until a leaf. If a question is missing its yes or no branch, print a message and ask again instead of crashing.
 void DecisionTree::runSession() const {
 
     if (root == nullptr) {
@@ -401,7 +408,7 @@ void DecisionTree::runSession() const {
 
 }
 
-// DONE: return heightHelper(root).
+//returns heightHelper(root).
 int DecisionTree::height() const
 {
     return heightHelper(root);
@@ -422,7 +429,7 @@ int DecisionTree::heightHelper(const Node* node) const {
 
 }
 
-// DONE: return countLeavesHelper(root).
+//returns countLeavesHelper(root).
 int DecisionTree::countLeaves() const
 {
     return countLeavesHelper(root);
@@ -462,14 +469,14 @@ bool DecisionTree::isEmpty() const
 
 void DecisionTree::destroy(Node *&root)
 {
-    if (root == nullptr)
+    if (root == nullptr) //base case
     {
         return;
     }
-    destroy(root->yes);
-    destroy(root->no);
-    delete root;
-    root = nullptr;
+    destroy(root->yes); //deletes the yes subtree
+    destroy(root->no); //deletes the no subtree
+    delete root; //deletes root
+    root = nullptr; //prevents dangling point
 }
 
 Node* DecisionTree::copyHelper(const Node *otherRoot)
@@ -479,11 +486,10 @@ Node* DecisionTree::copyHelper(const Node *otherRoot)
         return nullptr;
     }
     
-    Node* newNode = new Node(otherRoot->text); 
-    newNode->attribute = otherRoot->attribute;
-    newNode->yes = copyHelper(otherRoot->yes);
-    newNode->no = copyHelper(otherRoot->no);
+    Node* newNode = new Node(otherRoot->text);
+    newNode->attribute = otherRoot->attribute; //copies attributes
+    newNode->yes = copyHelper(otherRoot->yes); //copies yes subtree
+    newNode->no = copyHelper(otherRoot->no); //copies no subtree
     return newNode;
     
 }
-
