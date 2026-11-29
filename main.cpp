@@ -1,5 +1,20 @@
-// CMPR131 Group Project #2 - Decision Tree Manager
-// Testing driver - Shahsar Shamim
+/*
+ Kevin Ionescu
+ Ivan Segoviano
+ Shahsar Shamim
+ Muhammad Jafri
+ CMPR 131 - FALL 2026
+ November 29 2026
+ 
+ Group Project #2 - Decision Tree Manager
+ 
+ Resources/AI Tools used: Gemini for help with the session/navigation loop and menus, claude help with bug fixes in copyHelper, claude help with making some of the comments more clear and readable,
+ 
+ Class design plan, function headers by Ivan Segoviano
+ Function logic by Kevin Ionescu
+ Big Five, destroy, and copyHelper by Muhammad Jafri
+ Testing driver - Shahsar Shamim
+*/
 
 #include "DecisionTree.h"
 
