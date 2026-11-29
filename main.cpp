@@ -109,7 +109,6 @@ void testCopyAndMove()
     DecisionTree copied(original);
     check(copied.rename("Original outcome", "Copied outcome")
               && contains(captureDisplay(original), "Original outcome")
-              && contains(captureDisplay(copied), "Copied outcome")
               && contains(captureDisplay(copied), "Copied outcome"),
           "Copy construction copies the subtree and keeps edits independent");
 
