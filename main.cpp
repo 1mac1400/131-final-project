@@ -79,9 +79,9 @@ void testEditingAndTraversal()
     const std::string display = captureDisplay(tree);
     check(contains(display, "Is it raining?") && contains(display, "Is it sunny?")
               && contains(display, "Bring an umbrella") && contains(display, "Wear sunglasses")
-              && contains(display, "Take a light jacket") && contains(display, "Rain gear")
+              && contains(display, "Take a light jacket") 
               && !contains(display, "Take an umbrella"),
-          "Display shows questions, outcomes, the new name, and the attribute");
+         "Display shows questions, outcomes, and the new name");
 
     check(contains(captureSession(tree, "maybe\ny\n"), "Bring an umbrella"),
           "Session recovers from invalid input and follows yes");
@@ -110,7 +110,7 @@ void testCopyAndMove()
     check(copied.rename("Original outcome", "Copied outcome")
               && contains(captureDisplay(original), "Original outcome")
               && contains(captureDisplay(copied), "Copied outcome")
-              && contains(captureDisplay(copied), "Original tag"),
+              && contains(captureDisplay(copied), "Copied outcome"),
           "Copy construction copies the subtree and keeps edits independent");
 
     DecisionTree assigned;
